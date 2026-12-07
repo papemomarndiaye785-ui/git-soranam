@@ -5,17 +5,13 @@ interface ProductImageProps {
   src?: string | null;
   alt: string;
   className?: string;
-  /** `sizes` transmis à next/image. */
   sizes?: string;
   priority?: boolean;
-  /** `quality` transmis à next/image (100 = netteté maximale). */
   quality?: number;
 }
 
-/**
- * Photo produit avec repli sur l'image de remplacement.
- * Le conteneur parent doit être `relative` et dimensionné (ex. aspect-square).
- */
+const BASE_PATH = "/git-soranam";
+
 export function ProductImage({
   src,
   alt,
@@ -25,12 +21,22 @@ export function ProductImage({
   quality = 100,
 }: ProductImageProps) {
   if (!src) {
-    return <PlaceholderImage alt={alt} className={`absolute inset-0 ${className}`} />;
+    return (
+      <PlaceholderImage
+        alt={alt}
+        className={`absolute inset-0 ${className}`}
+      />
+    );
   }
+
+  const imageSrc =
+    src.startsWith("/") && !src.startsWith(`${BASE_PATH}/`)
+      ? `${BASE_PATH}${src}`
+      : src;
 
   return (
     <Image
-      src={src}
+      src={imageSrc}
       alt={alt}
       fill
       sizes={sizes}
