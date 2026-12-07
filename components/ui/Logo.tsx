@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { brand } from "@/data/brand";
 
-const LOGO_SRC = "/images/soranam-prestige-logo.jpeg";
+const LOGO_SRC = "/git-soranam/images/soranam-prestige-logo.jpeg";
 
 export function Logo() {
   return (
